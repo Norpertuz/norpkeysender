@@ -2,3 +2,4 @@ paramiko
 pynput
 pyinstaller
 subprocess
+configparser

