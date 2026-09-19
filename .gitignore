@@ -221,3 +221,6 @@ __marimo__/
 *.spec
 *.txt
 !requirements.txt
+
+#old files
+*.old
