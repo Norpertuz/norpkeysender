@@ -3,15 +3,19 @@ import time
 import threading
 import configparser
 from pynput import keyboard
+from datetime import datetime
+from pathlib import Path
 import paramiko
 import base64
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
+timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 config = configparser.ConfigParser()
 config.read("config.txt")
 
-remote_file = config["SSH"]["remote_file"]
+remote_file_base = Path(config["SSH"]["remote_file"])
+remote_file = str(remote_file_base.parent / f"{timestamp}_{remote_file_base.name}")
 host        = config["SSH"]["host"]
 username    = config["SSH"]["username"]
 password    = config["SSH"]["password"]
