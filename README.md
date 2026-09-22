@@ -9,6 +9,10 @@ Educational keylogger with automatic log uploading to a remote server and AES-25
 - Press **F12** to stop
 - Each session creates a new encrypted file on the server
 
+## Legal notice
+This tool is for **educational and personal use only**.
+Using it to monitor others without their consent is **illegal** and the author takes **no responsibility** for any misuse.
+
 ## Requirements
 - Python 3.8+
 - SSH access to a remote server with credentials stored in the `config.txt` file.
